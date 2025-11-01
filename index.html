@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ParentPractice - Practical activities, mini-lessons, and AI-powered tools to help parents support their children's learning and emotional growth.">
+    <meta property="og:title" content="ParentPractice - Practical Help for Busy Parents">
+    <meta property="og:description" content="Free activities, lessons, and parenting guides to support your child's learning journey.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630?text=ParentPractice">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <title>ParentPractice - Practical Help for Busy Parents</title>
+    
+    <!-- 
+    PROJECT: ParentPractice - Prototype v1.0
+    This is a CLIENT-SIDE PROTOTYPE using localStorage and mock data.
+    All TODO comments mark integration points for backend services.
+    -->
+    
+    <style>
+        :root {
+            --color-teal: #00A3A3;
+            --color-yellow: #FFD166;
+            --color-coral: #FF7A7A;
+            --color-navy: #26374A;
+            --color-white: #FFFFFF;
+            --color-light-gray: #F8F9FA;
+            --color-medium-gray: #E9ECEF;
+            --color-dark-gray: #6C757D;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+            --border-radius: 12px;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-size-base: 16px;
+            --font-size-sm: 14px;
+            --font-size-lg: 18px;
+            --font-size-xl: 24px;
+            --font-size-xxl: 32px;
+            --transition-speed: 0.3s;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--color-navy);
+            background-color: var(--color-white);
+            overflow-x: hidden;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-navy);
+            color: var(--color-white);
+            padding: var(--spacing-sm);
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        *:focus-visible {
+            outline: 3px solid var(--color-teal);
+            outline-offset: 2px;
+        }
+        
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .navbar {
+            background: var(--color-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .navbar-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--spacing-sm) var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .navbar-brand {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-teal);
+            text-decoration: none;
+        }
+        
+        .navbar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--color-navy);
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+        
+        .navbar-menu a {
+            color: var(--color-navy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-speed);
+        }
+        
+        .navbar-menu a:hover,
+        .navbar-menu a.active {
+            color: var(--color-teal);
+        }
+        
+        .hero {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: var(--spacing-xxl) var(--spacing-md);
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            background: rgba(255,255,255,0.95);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius);
+        }
+        
+        .hero h1 {
+            font-size: var(--font-size-xxl);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-navy);
+        }
+        
+        .hero p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-dark-gray);
+        }
+        
+        .hero-ctas {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            min-height: 48px;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+        
+        .btn-primary {
+            background: var(--color-teal);
+            color: var(--color-white);
+        }
+        
+        .btn-primary:hover {
+            background: #008888;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: var(--color-coral);
+            color: var(--color-white);
+        }
+        
+        .btn-secondary:hover {
+            background: #ff6060;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background: var(--color-white);
+            color: var(--color-teal);
+            border: 2px solid var(--color-teal);
+        }
+        
+        .btn-outline:hover {
+            background: var(--color-teal);
+            color: var(--color-white);
+        }
+        
+        section {
+            padding: var(--spacing-xxl) var(--spacing-md);
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        
+        section:not(#home) {
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .section-header h2 {
+            font-size: var(--font-size-xxl);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-navy);
+        }
+        
+        .section-header p {
+            font-size: var(--font-size-lg);
+            color: var(--color-dark-gray);
+        }
+        
+        .filters-container {
+            background: var(--color-light-gray);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .filter-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+        
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-navy);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--color-medium-gray);
+            background: var(--color-white);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            font-size: var(--font-size-sm);
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--color-teal);
+        }
+        
+        .filter-btn.active {
+            background: var(--color-teal);
+            color: var(--color-white);
+            border-color: var(--color-teal);
+        }
+        
+        .sort-select {
+            padding: 10px;
+            border: 2px solid var(--color-medium-gray);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            cursor: pointer;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .card {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-speed);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .card h3 {
+            color: var(--color-navy);
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-lg);
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .card-tag {
+            background: var(--color-light-gray);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: var(--font-size-sm);
+            color: var(--color-dark-gray);
+        }
+        
+        .card-tag.age {
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .card-tag.time {
+            background: #FFF3E0;
+            color: #F57C00;
+        }
+        
+        .card-tag.subject {
+            background: #F3E5F5;
+            color: #7B1FA2;
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-navy);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--color-medium-gray);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            font-family: var(--font-body);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-teal);
+            outline: none;
+        }
+        
+        .form-help {
+            font-size: var(--font-size-sm);
+            color: var(--color-dark-gray);
+            margin-top: var(--spacing-xs);
+        }
+        
+        .lesson-item {
+            background: var(--color-white);
+            border: 2px solid var(--color-medium-gray);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+        }
+        
+        .lesson-header {
+            padding: var(--spacing-md);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--color-light-gray);
+            transition: background var(--transition-speed);
+        }
+        
+        .lesson-header:hover {
+            background: var(--color-medium-gray);
+        }
+        
+        .lesson-header h3 {
+            margin: 0;
+            color: var(--color-navy);
+        }
+        
+        .lesson-toggle {
+            font-size: var(--font-size-xl);
+            transition: transform var(--transition-speed);
+        }
+        
+        .lesson-item.expanded .lesson-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .lesson-content {
+            padding: 0 var(--spacing-md);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-speed), padding var(--transition-speed);
+        }
+        
+        .lesson-item.expanded .lesson-content {
+            max-height: 2000px;
+            padding: var(--spacing-md);
+        }
+        
+        .lesson-section {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .lesson-section h4 {
+            color: var(--color-teal);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .lesson-section ul, .lesson-section ol {
+            padding-left: var(--spacing-md);
+        }
+        
+        .lesson-section li {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+        
+        .modal-content {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-xl);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: none;
+            border: none;
+            font-size: var(--font-size-xxl);
+            cursor: pointer;
+            color: var(--color-dark-gray);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background var(--transition-speed);
+        }
+        
+        .modal-close:hover {
+            background: var(--color-light-gray);
+        }
+        
+        .modal h2 {
+            color: var(--color-navy);
+            margin-bottom: var(--spacing-md);
+            padding-right: 40px;
+        }
+        
+        .modal p {
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+        
+        .modal h3 {
+            color: var(--color-teal);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--color-light-gray);
+            border-top-color: var(--color-teal);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .post-item {
+            background: var(--color-white);
+            border: 2px solid var(--color-medium-gray);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .post-author {
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+        
+        .post-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-dark-gray);
+        }
+        
+        .post-content {
+            color: var(--color-navy);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .post-category {
+            display: inline-block;
+            background: var(--color-light-gray);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: var(--font-size-sm);
+            color: var(--color-dark-gray);
+        }
+        
+        footer {
+            background: var(--color-navy);
+            color: var(--color-white);
+            padding: var(--spacing-xl) var(--spacing-md);
+            margin-top: var(--spacing-xxl);
+        }
+        
+        .footer-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .footer-section h3 {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-yellow);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .footer-section a {
+            color: var(--color-white);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        
+        .footer-section a:hover {
+            color: var(--color-yellow);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background var(--transition-speed);
+        }
+        
+        .social-icon:hover {
+            background: var(--color-teal);
+        }
+        
+        .footer-bottom {
+            max-width: 1440px;
+            margin: var(--spacing-lg) auto 0;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: var(--font-size-sm);
+        }
+        
+        .alert {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .alert-info {
+            background: #E3F2FD;
+            border: 2px solid #2196F3;
+            color: #1565C0;
+        }
+        
+        .alert-success {
+            background: #E8F5E9;
+            border: 2px solid #4CAF50;
+            color: #2E7D32;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-toggle {
+                display: block;
+            }
+            
+            .navbar-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: var(--spacing-md) 0;
+            }
+            
+            .navbar-menu.active {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: var(--font-size-xl);
+            }
+            
+            .hero-ctas {
+                flex-direction: column;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h2 {
+                font-size: var(--font-size-xl);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .navbar-brand {
+                font-size: var(--font-size-lg);
+            }
+            
+            .hero-content {
+                padding: var(--spacing-md);
+            }
+            
+            section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <nav class="navbar" role="navigation">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">ParentPractice</a>
+            <button class="navbar-toggle" aria-label="Toggle menu">☰</button>
+            <ul class="navbar-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#activities" class="nav-link">Activities</a></li>
+                <li><a href="#lessons" class="nav-link">Mini Lessons</a></li>
+                <li><a href="#ai-generator" class="nav-link">AI Generator</a></li>
+                <li><a href="#guides" class="nav-link">Guides</a></li>
+                <li><a href="#community" class="nav-link">Community</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main id="main-content">
+        <section id="home" class="active">
+            <div class="hero">
+                <svg class="hero-background" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#E3F2FD;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FFF3E0;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="1440" height="500" fill="url(#grad1)"/>
+                    <circle cx="200" cy="100" r="80" fill="#FFD166" opacity="0.3"/>
+                    <circle cx="1200" cy="400" r="120" fill="#00A3A3" opacity="0.2"/>
+                    <circle cx="800" cy="250" r="60" fill="#FF7A7A" opacity="0.25"/>
+                    <path d="M0,300 Q360,200 720,300 T1440,300 L1440,500 L0,500 Z" fill="#ffffff" opacity="0.7"/>
+                </svg>
+                
+                <div class="hero-content">
+                    <h1>Practical help. Real activities. For busy parents.</h1>
+                    <p>Free downloadable activities, mini-lessons, and AI-powered tools to support your child's learning and emotional growth.</p>
+                    <div class="hero-ctas">
+                        <a href="#activities" class="btn btn-primary nav-link">Find activities</a>
+                        <a href="#ai-generator" class="btn btn-secondary nav-link">Generate a lesson</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="padding: var(--spacing-xl) var(--spacing-md); max-width: 1200px; margin: 0 auto;">
+                <div class="section-header">
+                    <h2>What Parents Are Saying</h2>
+                    <p>Real feedback from busy parents like you</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <p>"The printables saved my evenings! My 7-year-old loves the math games."</p>
+                        <p style="margin-top: var(--spacing-sm); color: var(--color-dark-gray); font-style: italic;">— Sarah M.</p>
+                    </div>
+                    <div class="card">
+                        <p>"The AI lesson generator helped me create a custom science lesson in minutes. Amazing!"</p>
+                        <p style="margin-top: var(--spacing-sm); color: var(--color-dark-gray); font-style: italic;">— John K.</p>
+                    </div>
+                    <div class="card">
+                        <p>"Finally, screen time management advice that actually works. Thank you!"</p>
+                        <p style="margin-top: var(--spacing-sm); color: var(--color-dark-gray); font-style: italic;">— Priya R.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="activities">
+            <div class="section-header">
+                <h2>Activities & Printables</h2>
+                <p>Download ready-to-use activities for home learning and fun</p>
+            </div>
+            
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label>Filter by Age</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="age" data-value="all">All Ages</button>
+                        <button class="filter-btn" data-filter="age" data-value="0-5">Ages 0-5</button>
+                        <button class="filter-btn" data-filter="age" data-value="6-8">Ages 6-8</button>
+                        <button class="filter-btn" data-filter="age" data-value="9-12">Ages 9-12</button>
+                        <button class="filter-btn" data-filter="age" data-value="teen">Teens</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Filter by Subject</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="subject" data-value="all">All Subjects</button>
+                        <button class="filter-btn" data-filter="subject" data-value="math">Math</button>
+                        <button class="filter-btn" data-filter="subject" data-value="reading">Reading</button>
+                        <button class="filter-btn" data-filter="subject" data-value="emotional">Emotional Skills</button>
+                        <button class="filter-btn" data-filter="subject" data-value="science">Science</button>
+                        <button class="filter-btn" data-filter="subject" data-value="art">Art</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Filter by Time</label>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="time" data-value="all">Any Duration</button>
+                        <button class="filter-btn" data-filter="time" data-value="short">Under 15 min</button>
+                        <button class="filter-btn" data-filter="time" data-value="medium">15-30 min</button>
+                        <button class="filter-btn" data-filter="time" data-value="long">Over 30 min</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-select">Sort by</label>
+                    <select id="sort-select" class="sort-select">
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="title">Alphabetical</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="cards-grid" id="activities-grid"></div>
+        </section>
+        
+        <section id="lessons">
+            <div class="section-header">
+                <h2>Mini Lessons</h2>
+                <p>Structured 10-30 minute lessons you can do together at home</p>
+            </div>
+            
+            <div id="lessons-container"></div>
+        </section>
+        
+        <section id="ai-generator">
+            <div class="section-header">
+                <h2>AI Lesson Generator</h2>
+                <p>Create a custom lesson plan in seconds, tailored to your child's needs</p>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>🤖 Prototype Notice:</strong> This is a client-side demo. In production, this connects to AI API.
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <form id="ai-lesson-form">
+                    <div class="form-group">
+                        <label for="lesson-topic">Topic</label>
+                        <input type="text" id="lesson-topic" placeholder="e.g., Solar system" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lesson-age">Age/Grade</label>
+                        <select id="lesson-age" required>
+                            <option value="">Select...</option>
+                            <option value="preschool">Preschool (3-5)</option>
+                            <option value="k-2">Grades K-2</option>
+                            <option value="3-5">Grades 3-5</option>
+                            <option value="6-8">Grades 6-8</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lesson-duration">Duration</label>
+                        <select id="lesson-duration" required>
+                            <option value="">Select...</option>
+                            <option value="10">10 minutes</option>
+                            <option value="20">20 minutes</option>
+                            <option value="30">30 minutes</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lesson-style">Style</label>
+                        <select id="lesson-style" required>
+                            <option value="">Select...</option>
+                            <option value="playful">Playful</option>
+                            <option value="focused">Focused</option>
+                            <option value="exploratory">Exploratory</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="generate-btn" style="width: 100%;">
+                        Generate Lesson Plan
+                    </button>
+                </form>
+                
+                <div id="generated-lesson" style="margin-top: var(--spacing-xl); display: none;">
+                    <div class="alert alert-success">
+                        <strong>✅ Lesson Generated!</strong>
+                    </div>
+                    <div id="generated-content"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="guides">
+            <div class="section-header">
+                <h2>Parenting Guides</h2>
+                <p>Evidence-based advice for common parenting challenges</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Managing Screen Time</h3>
+                    <p>Strategies for healthy boundaries around devices.</p>
+                    <button class="btn btn-outline" onclick="openGuide('screen-time')" style="margin-top: var(--spacing-md);">Read Guide</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Talking About Emotions</h3>
+                    <p>Build emotional intelligence through conversations.</p>
+                    <button class="btn btn-outline" onclick="openGuide('emotions')" style="margin-top: var(--spacing-md);">Read Guide</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Homework Help</h3>
+                    <p>Support learning while fostering independence.</p>
+                    <button class="btn btn-outline" onclick="openGuide('homework')" style="margin-top: var(--spacing-md);">Read Guide</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="community">
+            <div class="section-header">
+                <h2>Community Board</h2>
+                <p>Share ideas and connect with other parents</p>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>💬 Guidelines:</strong> Be respectful and supportive.
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto var(--spacing-xl);">
+                <h3 style="margin-bottom: var(--spacing-md);">Share with Community</h3>
+                <form id="community-form">
+                    <div class="form-group">
+                        <label for="post-author">Name</label>
+                        <input type="text" id="post-author" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="post-category">Category</label>
+                        <select id="post-category" required>
+                            <option value="">Select...</option>
+                            <option value="question">Question</option>
+                            <option value="recommendation">Recommendation</option>
+                            <option value="success-story">Success Story</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="post-content">Message</label>
+                        <textarea id="post-content" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Post to Community</button>
+                </form>
+            </div>
+            
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <h3 style="margin-bottom: var(--spacing-md);">Recent Posts</h3>
+                <div id="community-posts"></div>
+            </div>
+        </section>
+        
+        <section id="about">
+            <div class="section-header">
+                <h2>About ParentPractice</h2>
+                <p>Practical resources for parents, created with care</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="margin-bottom: var(--spacing-xl);">
+                    <h3 style="color: var(--color-teal); margin-bottom: var(--spacing-md);">Our Mission</h3>
+                    <p style="margin-bottom: var(--spacing-md); line-height: 1.8;">
+                        ParentPractice supports busy parents who want to be involved in their children's learning and emotional development.
+                    </p>
+                    <p style="line-height: 1.8;">
+                        We provide free, downloadable activities and resources that fit into your real, busy life.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: var(--spacing-xl);">
+                    <h3 style="color: var(--color-teal); margin-bottom: var(--spacing-md);">Contact</h3>
+                    <p><strong>Email:</strong> hello@parentpractice.com</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div id="guide-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGuide()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ParentPractice</h3>
+                <p>Practical help for busy parents.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#activities" class="nav-link">Activities</a></li>
+                    <li><a href="#lessons" class="nav-link">Lessons</a></li>
+                    <li><a href="#community" class="nav-link">Community</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 ParentPractice. Prototype by Claude AI.</p>
+        </div>
+    </footer>
+    
+    <script>
+        const activitiesData = [
+            {id: 1, title: "Fraction Pizza Party", age: "6-8", subject: "math", time: "short", duration: "15 min", description: "Learn fractions with paper pizzas."},
+            {id: 2, title: "Feelings Journal", age: "9-12", subject: "emotional", time: "short", duration: "10 min", description: "Daily prompts for emotions."},
+            {id: 3, title: "Sight Words Bingo", age: "0-5", subject: "reading", time: "medium", duration: "20 min", description: "Fun bingo for sight words."},
+            {id: 4, title: "DIY Volcano", age: "6-8", subject: "science", time: "medium", duration: "30 min", description: "Classic volcano experiment."},
+            {id: 5, title: "Gratitude Tree", age: "0-5", subject: "emotional", time: "medium", duration: "25 min", description: "Craft gratitude tree."},
+            {id: 6, title: "Multiplication Cards", age: "9-12", subject: "math", time: "short", duration: "15 min", description: "Card game for multiplication."}
+        ];
+        
+        const lessonsData = [
+            {
+                id: "fractions",
+                title: "Grade 4 Math: Fractions Basics",
+                age: "9-11",
+                duration: "25 min",
+                subject: "Math",
+                content: {
+                    objectives: ["Understand fractions", "Identify numerator and denominator"],
+                    materials: ["Paper plates", "Scissors", "Markers"],
+                    steps: ["Intro with pizza example (5 min)", "Cut paper plates (10 min)", "Practice exercises (8 min)", "Wrap-up quiz (2 min)"]
+                }
+            }
+        ];
+        
+        const postsData = [
+            {id: 1, author: "Maria", category: "question", content: "Tips for getting 7-year-old interested in reading?", date: "2025-01-29"},
+            {id: 2, author: "David", category: "success-story", content: "The fractions activity worked perfectly!", date: "2025-01-28"}
+        ];
+        
+        const guidesContent = {
+            "screen-time": {
+                title: "Managing Screen Time",
+                content: "<p>Screen time is a common source of conflict. With clear boundaries and consistency, you can create healthier technology habits.</p><h3>Why It Matters</h3><p>Excessive screen time impacts sleep, activity, and attention. Set age-appropriate limits and stick to them.</p><h3>Strategies</h3><p><strong>1. Set clear limits:</strong> Involve your child in the process.</p><p><strong>2. Screen-free zones:</strong> No devices at meals or bedtime.</p><p><strong>3. Model healthy habits:</strong> Your child watches your screen use too.</p>"
+            },
+            "emotions": {
+                title: "Talking About Emotions",
+                content: "<p>Emotional intelligence helps children handle stress and build relationships.</p><h3>Start with Naming</h3><p>Help kids identify feelings: 'It looks like you're frustrated. Is that right?'</p><h3>Validate, Don't Dismiss</h3><p>Acknowledge emotions: 'That sounds really hard' instead of 'You're fine.'</p>"
+            },
+            "homework": {
+                title: "Homework Help",
+                content: "<p>Support learning without doing the work for them.</p><h3>Set Up Success</h3><p>Create a consistent homework space and routine.</p><h3>Be a Coach</h3><p>Ask guiding questions instead of giving answers.</p>"
+            }
+        };
+        
+        let currentFilters = {age: 'all', subject: 'all', time: 'all'};
+        let currentSort = 'popular';
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.navbar-toggle');
+            const navMenu = document.querySelector('.navbar-menu');
+            
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    navigateToSection(targetId);
+                    navMenu.classList.remove('active');
+                });
+            });
+            
+            renderActivities();
+            renderLessons();
+            renderCommunityPosts();
+            setupAIGenerator();
+            setupCommunityForm();
+            setupFilterButtons();
+        });
+        
+        function navigateToSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`[href="#${sectionId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        function renderActivities() {
+            const container = document.getElementById('activities-grid');
+            let filtered = activitiesData.filter(a => {
+                if (currentFilters.age !== 'all' && a.age !== currentFilters.age) return false;
+                if (currentFilters.subject !== 'all' && a.subject !== currentFilters.subject) return false;
+                if (currentFilters.time !== 'all' && a.time !== currentFilters.time) return false;
+                return true;
+            });
+            
+            container.innerHTML = filtered.map(a => `
+                <div class="card">
+                    <h3>${a.title}</h3>
+                    <div class="card-meta">
+                        <span class="card-tag age">Ages ${a.age}</span>
+                        <span class="card-tag time">${a.duration}</span>
+                        <span class="card-tag subject">${a.subject}</span>
+                    </div>
+                    <p>${a.description}</p>
+                    <button class="btn btn-primary" onclick="downloadPDF('${a.title}')" style="margin-top: var(--spacing-md);">Download PDF</button>
+                </div>
+            `).join('');
+        }
+        
+        function renderLessons() {
+            const container = document.getElementById('lessons-container');
+            container.innerHTML = lessonsData.map(lesson => `
+                <div class="lesson-item">
+                    <div class="lesson-header" onclick="toggleLesson(this)">
+                        <h3>${lesson.title}</h3>
+                        <span class="lesson-toggle">▼</span>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="card-meta">
+                            <span class="card-tag age">Ages ${lesson.age}</span>
+                            <span class="card-tag time">${lesson.duration}</span>
+                            <span class="card-tag subject">${lesson.subject}</span>
+                        </div>
+                        <div class="lesson-section">
+                            <h4>Objectives</h4>
+                            <ul>${lesson.content.objectives.map(o => `<li>${o}</li>`).join('')}</ul>
+                        </div>
+                        <div class="lesson-section">
+                            <h4>Materials</h4>
+                            <ul>${lesson.content.materials.map(m => `<li>${m}</li>`).join('')}</ul>
+                        </div>
+                        <div class="lesson-section">
+                            <h4>Steps</h4>
+                            <ol>${lesson.content.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+                        </div>
+                        <button class="btn btn-outline" onclick="downloadPDF('${lesson.title}')">Download PDF</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleLesson(header) {
+            header.parentElement.classList.toggle('expanded');
+        }
+        
+        function setupFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filterType = this.getAttribute('data-filter');
+                    const filterValue = this.getAttribute('data-value');
+                    document.querySelectorAll(`[data-filter="${filterType}"]`).forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilters[filterType] = filterValue;
+                    renderActivities();
+                });
+            });
+            
+            document.getElementById('sort-select').addEventListener('change', function() {
+                currentSort = this.value;
+                renderActivities();
+            });
+        }
+        
+        function setupAIGenerator() {
+            document.getElementById('ai-lesson-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const btn = document.getElementById('generate-btn');
+                btn.innerHTML = '<span class="loading"></span> Generating...';
+                btn.disabled = true;
+                
+                await new Promise(r => setTimeout(r, 2000));
+                
+                const topic = document.getElementById('lesson-topic').value;
+                const age = document.getElementById('lesson-age').value;
+                const duration = document.getElementById('lesson-duration').value;
+                
+                document.getElementById('generated-content').innerHTML = `
+                    <h3>${topic} Lesson</h3>
+                    <div class="card-meta">
+                        <span class="card-tag">${duration} minutes</span>
+                        <span class="card-tag">${age}</span>
+                    </div>
+                    <div class="lesson-section">
+                        <h4>Overview</h4>
+                        <p>This ${duration}-minute lesson introduces ${topic} in an engaging way.</p>
+                    </div>
+                    <div class="lesson-section">
+                        <h4>Steps</h4>
+                        <ol>
+                            <li><strong>Introduction:</strong> Start with what they know</li>
+                            <li><strong>Main Activity:</strong> Hands-on exploration</li>
+                            <li><strong>Wrap-up:</strong> Reflect on learning</li>
+                        </ol>
+                    </div>
+                    <button class="btn btn-secondary" onclick="downloadPDF('Generated Lesson')">Download PDF</button>
+                `;
+                
+                document.getElementById('generated-lesson').style.display = 'block';
+                btn.innerHTML = 'Generate Lesson Plan';
+                btn.disabled = false;
+            });
+        }
+        
+        function setupCommunityForm() {
+            document.getElementById('community-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const post = {
+                    id: Date.now(),
+                    author: document.getElementById('post-author').value,
+                    category: document.getElementById('post-category').value,
+                    content: document.getElementById('post-content').value,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                let posts = JSON.parse(localStorage.getItem('communityPosts') || '[]');
+                posts.unshift(post);
+                localStorage.setItem('communityPosts', JSON.stringify(posts));
+                
+                alert('Post submitted!');
+                this.reset();
+                renderCommunityPosts();
+            });
+        }
+        
+        function renderCommunityPosts() {
+            const container = document.getElementById('community-posts');
+            let localPosts = JSON.parse(localStorage.getItem('communityPosts') || '[]');
+            const allPosts = [...localPosts, ...postsData];
+            
+            container.innerHTML = allPosts.map(p => `
+                <div class="post-item">
+                    <div class="post-header">
+                        <span class="post-author">${p.author}</span>
+                        <span class="post-date">${p.date}</span>
+                    </div>
+                    <p class="post-content">${p.content}</p>
+                    <span class="post-category">${p.category}</span>
+                </div>
+            `).join('');
+        }
+        
+        function openGuide(guideId) {
+            const guide = guidesContent[guideId];
+            document.getElementById('modal-body').innerHTML = `<h2>${guide.title}</h2>${guide.content}`;
+            document.getElementById('guide-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeGuide() {
+            document.getElementById('guide-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        document.getElementById('guide-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeGuide();
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('guide-modal').classList.contains('active')) {
+                closeGuide();
+            }
+        });
+        
+        function downloadPDF(title) {
+            alert(`Downloading: ${title}\n\nIn production, this will download a real PDF file.`);
+        }
+    </script>
+</body>
+</html>
